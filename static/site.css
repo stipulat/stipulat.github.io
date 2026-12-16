@@ -1,0 +1,177 @@
+/* Stipulat — coming-soon page. Console-mode phosphor palette. No framework, no external assets. */
+
+:root {
+  --bg: #070a08;
+  --ink: #d7ffe0;
+  --muted: #7fa98a;
+  --dim: #476451;
+  --phosphor: #52ff86;
+  --phosphor-dim: #1f8a44;
+  --line: rgba(82, 255, 134, 0.18);
+  --mono: ui-monospace, "SFMono-Regular", "Cascadia Code", Menlo, Consolas, "Liberation Mono", monospace;
+  --gutter: clamp(22px, 5vw, 64px);
+}
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html {
+  -webkit-text-size-adjust: 100%;
+  height: 100%;
+  background: var(--bg);
+}
+
+body {
+  margin: 0;
+  min-height: 100%;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--mono);
+  font-size: 15px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background:
+    radial-gradient(760px at 82% 8%, rgba(82, 255, 134, 0.10), transparent 68%),
+    linear-gradient(rgba(82, 255, 134, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(82, 255, 134, 0.035) 1px, transparent 1px);
+  background-size: auto, 32px 32px, 32px 32px;
+}
+
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  background: repeating-linear-gradient(
+    0deg,
+    rgba(0, 0, 0, 0.16) 0,
+    rgba(0, 0, 0, 0.16) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+  opacity: 0.45;
+}
+
+a {
+  color: var(--phosphor);
+  text-decoration: none;
+  border-bottom: 1px solid var(--line);
+}
+
+a:hover { border-bottom-color: var(--phosphor); }
+
+.page {
+  position: relative;
+  z-index: 2;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  padding: clamp(22px, 4vh, 44px) var(--gutter);
+}
+
+.masthead,
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.wordmark {
+  color: var(--ink);
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  text-shadow: 0 0 18px rgba(82, 255, 134, 0.25);
+}
+
+.wordmark .cursor {
+  color: var(--phosphor);
+  animation: blink 1.15s steps(1, end) infinite;
+}
+
+.status {
+  padding: 5px 10px;
+  border: 1px solid var(--line);
+  background: rgba(7, 10, 8, 0.72);
+  color: var(--phosphor);
+  font-size: 12px;
+  letter-spacing: 0.02em;
+}
+
+.stage {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  max-width: 860px;
+  padding: clamp(52px, 12vh, 132px) 0;
+}
+
+.eyebrow {
+  margin: 0 0 18px;
+  color: var(--phosphor-dim);
+  font-size: 13px;
+  letter-spacing: 0.04em;
+}
+
+h1 {
+  margin: 0;
+  color: var(--ink);
+  font-weight: 700;
+  font-size: clamp(34px, 6.4vw, 78px);
+  line-height: 1.1;
+  letter-spacing: -0.035em;
+  max-width: 18ch;
+  text-shadow: 0 0 28px rgba(82, 255, 134, 0.12);
+}
+
+.lede {
+  margin: clamp(24px, 4vh, 38px) 0 0;
+  max-width: 47ch;
+  color: var(--muted);
+  font-size: clamp(14px, 1.35vw, 16px);
+  line-height: 1.7;
+}
+
+.footer {
+  justify-content: flex-start;
+  color: var(--dim);
+  font-size: 12px;
+}
+
+.notfound {
+  position: relative;
+  z-index: 2;
+  margin: 0 auto;
+  padding: 18vh var(--gutter) 0;
+  max-width: 640px;
+}
+
+.notfound h1 {
+  font-size: clamp(30px, 5vw, 54px);
+}
+
+.notfound p { color: var(--muted); }
+
+@keyframes blink {
+  0%, 55% { opacity: 1; }
+  56%, 100% { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wordmark .cursor { animation: none; }
+  * { scroll-behavior: auto !important; }
+}
